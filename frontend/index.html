@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Loja de Beleza • Sustentável</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="logo" aria-hidden="true"></div> Loja de Beleza Sustentável</div>
+    <div class="controls">
+      <input id="search" class="input" type="search" placeholder="Buscar produtos..." />
+      <select id="sort">
+        <option value="featured">Mais relevantes</option>
+        <option value="price-asc">Preço: menor → maior</option>
+        <option value="price-desc">Preço: maior → menor</option>
+        <option value="rating-desc">Melhor avaliação</option>
+      </select>
+      <button id="theme" class="btn">Alternar tema</button>
+      <button id="cartBtn" class="btn primary">Carrinho (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Beleza com propósito&nbsp;💄🌱</h1>
+      <p>Produtos que tratam da sua pele sem desrespeitar o planeta. Nossa produção adota melhorias de eficiência e fontes renováveis — e você vê o impacto estimado do seu pedido em tempo real.</p>
+      <div class="badge"><span class="dot"></span> Estimativas ilustrativas com base por produto</div>
+      <div class="cta">
+        <a href="#produtos" class="btn primary">Explorar coleção</a>
+        <button class="btn" id="exportBtn">Exportar pedido (.json)</button>
+      </div>
+    </div>
+    <div class="illustration" aria-hidden="true">
+      <div class="bubble small" style="top:18px; left:18px;">CO₂ ↓</div>
+      <div class="bubble" style="bottom:18px; right:18px;">kWh renováveis ↑</div>
+    </div>
+  </section>
+
+  <main class="section" id="produtos">
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <section class="section">
+    <div class="panel">
+      <h2 style="margin:6px 0 10px;">Compromissos ambientais (impacto do seu carrinho)</h2>
+      <p class="muted" style="margin:0 0 12px;">As melhorias na nossa produção (energia renovável e eficiência) geram benefícios estimados. O painel abaixo soma os impactos de cada item do carrinho. Valores indicativos, sujeitos a revisão de fornecedores.</p>
+      <div class="impact">
+        <div class="kpi">
+          <div class="muted">Energia renovável associada</div>
+          <div class="num"><span id="kwh">0</span> kWh</div>
+        </div>
+        <div class="kpi">
+          <div class="muted">CO₂ evitado (estimado)</div>
+          <div class="num"><span id="co2">0</span> kg</div>
+        </div>
+        <div class="kpi">
+          <div class="muted">Equivalente em árvores</div>
+          <div class="num"><span id="trees">0</span></div>
+        </div>
+      </div>
+      <p class="tiny" style="margin-top:10px;">Metodologia simples usada neste protótipo: cada produto possui metadados de impacto estimado (kWh, kg CO₂ e árvores equivalentes) definidos no catálogo. A soma considera as quantidades do carrinho.</p>
+    </div>
+  </section>
+
+  <!-- Carrinho -->
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Carrinho">
+    <header class="row">
+      <strong>Seu carrinho</strong>
+      <button class="btn" id="closeCart">Fechar</button>
+    </header>
+    <div class="list" id="cartList"></div>
+    <div style="padding: 0 14px 14px; display:grid; gap:10px;">
+      <div class="row"><span class="muted">Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
+      <div class="coupon">
+        <input id="coupon" class="input" placeholder="Cupom (BELEZA10 ou ALUNO10)" />
+        <button class="btn" id="applyCoupon">Aplicar</button>
+      </div>
+      <div class="row"><span class="muted">Desconto</span><strong id="discount">– R$ 0,00</strong></div>
+      <div class="row"><span class="muted">Total</span><strong id="total">R$ 0,00</strong></div>
+      <button class="btn primary" id="checkout">Finalizar pedido</button>
+    </div>
+    <footer>
+      <div class="tiny">Dados persistem localmente (localStorage). Prototipagem client-side sem backend.</div>
+    </footer>
+  </aside>
+
+  <footer>
+    © <span id="year"></span> Loja de Beleza Sustentável — feito com carinho e ciência.
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer charset="utf-8" src="scripts.js"></script>
+</body>
+</html>

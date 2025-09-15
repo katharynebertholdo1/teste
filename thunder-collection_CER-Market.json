@@ -1,0 +1,117 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "CER Market API",
+  "dateExported": "2025-08-26T10:00:00.000Z",
+  "version": "1.1",
+  "folders": [
+    {
+      "name": "Produtos",
+      "items": [
+        {
+          "name": "Listar Produtos",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8000/api/produtos",
+            "params": [
+              {
+                "name": "search",
+                "value": ""
+              },
+              {
+                "name": "categoria",
+                "value": ""
+              },
+              {
+                "name": "sort",
+                "value": ""
+              }
+            ]
+          }
+        },
+        {
+          "name": "Criar Produto",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8000/api/produtos",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": {
+                "nome": "CER Solar Test-001",
+                "descricao": "Certificado de teste",
+                "preco": 145.00,
+                "estoque": 100,
+                "categoria": "solar",
+                "certificado_id": "CER-000099",
+                "data_emissao": "2025-08-26",
+                "co2_evitado": 0.5,
+                "arvores_equivalentes": 10
+              }
+            }
+          }
+        },
+        {
+          "name": "Atualizar Produto",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:8000/api/produtos/1",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": {
+                "estoque": 90
+              }
+            }
+          }
+        },
+        {
+          "name": "Deletar Produto",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8000/api/produtos/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Carrinho",
+      "items": [
+        {
+          "name": "Confirmar Pedido",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8000/api/carrinho/confirmar",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": {
+                "itens": [
+                  {
+                    "id": 1,
+                    "quantidade": 2
+                  }
+                ],
+                "cupom": "ALUNO10"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
